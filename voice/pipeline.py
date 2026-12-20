@@ -1,6 +1,8 @@
 from dataclasses import dataclass
+from typing import Optional
 
 from backend.state_machine import CallContext, next_turn
+from voice.gemini import GeminiError, generate_objection_reply
 from payments.upi_whatsapp import PaymentLinkResult, create_payment_reminder
 from voice.cache_manager import get_cached_audio_path
 
@@ -21,7 +23,7 @@ class TurnResult:
     used_llm: bool
     send_upi_link: bool
     state: str
-    payment_reminder: PaymentLinkResult | None = None
+    payment_reminder: Optional[PaymentLinkResult] = None
 
 
 def run_voice_turn(
@@ -29,11 +31,28 @@ def run_voice_turn(
     user_transcript: str,
     cache_key: str = "prompt",
 ) -> TurnResult:
+    previous_state = ctx.state
+    previous_turns = ctx.turns
+    previous_needs_llm = ctx.needs_llm
+    previous_send_upi_link = ctx.should_send_upi_link
     reply_text = next_turn(ctx, user_transcript)
+    used_llm = False
+    if ctx.needs_llm:
+        try:
+            generated_reply = generate_objection_reply(ctx.language)
+        except GeminiError:
+            ctx.state = previous_state
+            ctx.turns = previous_turns
+            ctx.needs_llm = previous_needs_llm
+            ctx.should_send_upi_link = previous_send_upi_link
+            raise
+        if generated_reply:
+            reply_text = generated_reply
+            used_llm = True
     cached = get_cached_audio_path(cache_key, ctx.language)
     audio_source = "cache" if cached else "tts_dry_run"
 
-    payment_reminder: PaymentLinkResult | None = None
+    payment_reminder: Optional[PaymentLinkResult] = None
     if ctx.should_send_upi_link:
         payment_reminder = create_payment_reminder(
             customer_name=ctx.customer_name,
@@ -46,7 +65,7 @@ def run_voice_turn(
     return TurnResult(
         reply_text=reply_text,
         audio_source=audio_source,
-        used_llm=ctx.needs_llm,
+        used_llm=used_llm,
         send_upi_link=payment_reminder is not None,
         state=ctx.state.value,
         payment_reminder=payment_reminder,

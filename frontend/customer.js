@@ -14,6 +14,9 @@ function badge(value){ return `<span class="badge ${value.toLowerCase().replaceA
 function mapLangCode(lang) {
   if (lang === 'Marathi') return 'mr';
   if (lang === 'English') return 'en';
+  if (lang === 'Hindi') return 'hi';
+  if (lang === 'Kannada') return 'hi';
+  if (lang === 'Tamil') return 'hi';
   return 'hi';
 }
 

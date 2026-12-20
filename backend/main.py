@@ -1,5 +1,6 @@
 import os
 import uuid
+from pathlib import Path
 from typing import Literal, Optional
 
 from dotenv import load_dotenv
@@ -8,9 +9,10 @@ from pydantic import BaseModel, Field
 
 from backend.state_machine import CallContext, CallState
 from voice.pipeline import run_voice_turn
+from voice.gemini import GeminiError
 from voice.telephony import ReplayCache, mask_phone
 
-load_dotenv()
+load_dotenv(Path(__file__).with_name(".env"))
 
 APP_ENV = os.getenv("APP_ENV", "dev")
 DRY_RUN = os.getenv("DRY_RUN", "true").lower() == "true"
@@ -60,11 +62,19 @@ def health_check():
         "dry_run": DRY_RUN,
         "provider": TELEPHONY_PROVIDER,
         "api_key_configured": bool(TELEPHONY_API_KEY),
+        "gemini_configured": bool(os.getenv("GEMINI_API_KEY", "").strip()),
+        "live_telephony_enabled": False,
     }
 
 
 @app.post("/call/initiate")
 def initiate_call(payload: InitiateCallRequest):
+    if not DRY_RUN:
+        raise HTTPException(
+            status_code=503,
+            detail="Live telephony is not implemented. Set DRY_RUN=true until a provider is integrated.",
+        )
+
     call_id = f"call_{uuid.uuid4().hex[:12]}"
 
     ctx = CallContext(
@@ -84,12 +94,6 @@ def initiate_call(payload: InitiateCallRequest):
         "status": "queued_dry_run" if DRY_RUN else "dialing",
         "provider": TELEPHONY_PROVIDER,
     }
-
-    if not DRY_RUN and not TELEPHONY_API_KEY:
-        raise HTTPException(
-            status_code=500,
-            detail="TELEPHONY_API_KEY is missing in environment variables.",
-        )
 
     ACTIVE_CALLS[call_id] = record
     return {"ok": True, "dry_run": DRY_RUN, "call": record}
@@ -120,7 +124,10 @@ def telephony_webhook(
         action = "start_audio_stream"
     elif event_data.event == "turn_transcript":
         call_record["status"] = "in_progress"
-        result = run_voice_turn(ctx, event_data.transcript or "", cache_key="greeting")
+        try:
+            result = run_voice_turn(ctx, event_data.transcript or "", cache_key="greeting")
+        except GeminiError as error:
+            raise HTTPException(status_code=502, detail=str(error)) from error
         turn_output = {
             "reply_text": result.reply_text,
             "audio_source": result.audio_source,

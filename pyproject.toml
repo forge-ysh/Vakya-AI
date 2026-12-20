@@ -1,0 +1,11 @@
+[project]
+name = "vakya-ai"
+version = "0.2.0"
+description = "Vakya-AI telephony and collections service"
+requires-python = ">=3.9"
+dependencies = [
+  "fastapi>=0.115.6",
+  "uvicorn[standard]>=0.32.1",
+  "pydantic>=2.12.0",
+  "python-dotenv>=1.0.1",
+]

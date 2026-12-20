@@ -74,7 +74,10 @@ def next_turn(ctx: CallContext, user_text: str) -> str:
             ctx.needs_llm = True
 
     elif ctx.state == CallState.HANDLE_OBJECTION:
-        if any(w in text for w in ("send", "link", "upi", "ok", "हो")):
+        if any(
+            w in text
+            for w in ("yes", "haan", "हाँ", "send", "link", "लिंक", "भेज", "upi", "ok", "हो", "पाठव")
+        ):
             ctx.state = CallState.SEND_PAYMENT_LINK
             ctx.should_send_upi_link = True
         else:
