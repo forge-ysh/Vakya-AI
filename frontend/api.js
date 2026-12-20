@@ -1,6 +1,5 @@
 const Api = {
   baseUrl: 'http://127.0.0.1:8000',
-  webhookSecret: 'replace_with_local_secret',
 
   async request(path, options = {}) {
     const response = await fetch(`${this.baseUrl}${path}`, options);
@@ -23,10 +22,7 @@ const Api = {
   sendWebhookEvent(payload) {
     return this.request('/webhook/telephony', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-webhook-secret': this.webhookSecret,
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
     });
   },
