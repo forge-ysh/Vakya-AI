@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 
 from backend.state_machine import CallContext, next_turn
+from payments.upi_whatsapp import PaymentLinkResult, create_payment_reminder
 from voice.cache_manager import get_cached_audio_path
 
 COST_PER_MIN_INR = {
@@ -20,24 +21,40 @@ class TurnResult:
     used_llm: bool
     send_upi_link: bool
     state: str
+    payment_reminder: PaymentLinkResult | None = None
 
 
-def run_voice_turn(ctx: CallContext, user_transcript: str, cache_key: str = "prompt") -> TurnResult:
+def run_voice_turn(
+    ctx: CallContext,
+    user_transcript: str,
+    cache_key: str = "prompt",
+) -> TurnResult:
     reply_text = next_turn(ctx, user_transcript)
     cached = get_cached_audio_path(cache_key, ctx.language)
     audio_source = "cache" if cached else "tts_dry_run"
 
-    # LLM hook stays off in dry-run/rule mode; wire your LLM client only when ctx.needs_llm is True.
+    payment_reminder: PaymentLinkResult | None = None
+    if ctx.should_send_upi_link:
+        payment_reminder = create_payment_reminder(
+            customer_name=ctx.customer_name,
+            amount_inr=ctx.due_amount_inr,
+            language=ctx.language,
+        )
+        # Reset flag after generating once so duplicate turns don't re-send
+        ctx.should_send_upi_link = False
+
     return TurnResult(
         reply_text=reply_text,
         audio_source=audio_source,
         used_llm=ctx.needs_llm,
-        send_upi_link=ctx.should_send_upi_link,
+        send_upi_link=payment_reminder is not None,
         state=ctx.state.value,
+        payment_reminder=payment_reminder,
     )
 
 
 if __name__ == "__main__":
-    ctx = CallContext(customer_name="Aarav", due_amount_inr=1200, language="en")
-    res = run_voice_turn(ctx, "yes, speaking", cache_key="greeting")
-    print(f"Target cost/min: ₹{TARGET_TOTAL_PER_MIN_INR:.2f} | Result: {res}")
+    ctx = CallContext(customer_name="Rohan", due_amount_inr=1450, language="hi")
+    for reply in ["हाँ बोलिए", "1998", "हाँ लिंक भेज दो"]:
+        res = run_voice_turn(ctx, reply, cache_key="greeting")
+        print(res)
