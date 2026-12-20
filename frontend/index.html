@@ -3,20 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <title>VAKYA AI — Collections Intelligence</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap"
-    rel="stylesheet"
-  >
-
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
   <aside class="sidebar" id="sidebar">
     <a class="brand" href="#overview">
@@ -33,9 +27,7 @@
       <button class="nav-link" data-page="payments">₹ <span>Payments</span></button>
       <button class="nav-link" data-page="followups">↻ <span>Follow-ups</span></button>
       <button class="nav-link" data-page="analytics">◔ <span>Cost Analytics</span></button>
-
       <div class="nav-spacer"></div>
-
       <button class="nav-link" data-page="settings">⚙ <span>Settings</span></button>
       <button class="nav-link logout" id="logoutBtn">⇥ <span>Logout</span></button>
     </nav>
@@ -44,18 +36,7 @@
       <span>✦</span>
       <div>
         <b>VAKYA AI</b>
-        <small>Every conversation.<br>Intelli<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <title>VAKYA AI — Collections Intelligence</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
- 
+        <small>Every conversation.<br>Intelligent.</small>
       </div>
     </div>
   </aside>
@@ -63,33 +44,27 @@
   <main>
     <header class="topbar">
       <button class="menu-btn" id="menuBtn">☰</button>
-
       <div class="search">
         <span>⌕</span>
         <input id="globalSearch" placeholder="Search customers, calls, payments…">
         <kbd>⌘ K</kbd>
       </div>
-
       <div class="topbar-right">
         <span class="today" id="today"></span>
-
         <div class="top-icon-wrap">
           <button class="icon-btn" id="notificationBtn">♧<em></em></button>
-
           <div class="dropdown notifications" id="notificationDrop">
             <b>Notifications</b>
             <p><strong>14 payments</strong> are awaiting verification.</p>
             <p>3 follow-ups are overdue today.</p>
           </div>
         </div>
-
         <div class="top-icon-wrap">
           <button class="profile" id="profileBtn">
             <span>AS</span>
             <b>Arjun Shah<small>Acme Finance</small></b>
             ⌄
           </button>
-
           <div class="dropdown profile-menu" id="profileDrop">
             <a href="#settings">Account settings</a>
             <a href="#">Sign out</a>
@@ -99,7 +74,6 @@
     </header>
 
     <div class="content">
-
       <section class="page active" id="overview">
         <div class="page-heading">
           <div>
@@ -107,54 +81,32 @@
             <h1>Good morning, Arjun <span>✦</span></h1>
             <p>Here’s how your collections are performing today.</p>
           </div>
-
           <button class="primary" data-goto="customers">+ Add customer</button>
         </div>
-
         <div class="metrics" id="dashboardMetrics"></div>
-
         <div class="grid-2 wide-left">
           <article class="card chart-card">
             <div class="card-head">
-              <div>
-                <h3>Daily collections</h3>
-                <p>Verified payment value · Last 7 days</p>
-              </div>
+              <div><h3>Daily collections</h3><p>Verified payment value · Last 7 days</p></div>
               <span class="trend">↗ 18.4%</span>
             </div>
             <canvas id="collectionsChart"></canvas>
           </article>
-
           <article class="card chart-card">
             <div class="card-head">
-              <div>
-                <h3>Call outcomes</h3>
-                <p>Last 30 days</p>
-              </div>
+              <div><h3>Call outcomes</h3><p>Last 30 days</p></div>
               <button class="text-btn">View report</button>
             </div>
             <canvas id="outcomesChart"></canvas>
           </article>
         </div>
-
         <div class="grid-2">
           <article class="card chart-card">
-            <div class="card-head">
-              <div>
-                <h3>Payment status</h3>
-                <p>Across all active accounts</p>
-              </div>
-            </div>
+            <div class="card-head"><div><h3>Payment status</h3><p>Across all active accounts</p></div></div>
             <canvas id="paymentChart"></canvas>
           </article>
-
           <article class="card chart-card">
-            <div class="card-head">
-              <div>
-                <h3>Weekly calling activity</h3>
-                <p>Connected vs unanswered calls</p>
-              </div>
-            </div>
+            <div class="card-head"><div><h3>Weekly calling activity</h3><p>Connected vs unanswered calls</p></div></div>
             <canvas id="activityChart"></canvas>
           </article>
         </div>
@@ -167,25 +119,18 @@
             <h1>Customers</h1>
             <p>Manage accounts, languages and payment reminders.</p>
           </div>
-
           <button class="primary" id="addCustomerBtn">+ Add customer</button>
         </div>
-
         <div class="card">
           <div class="table-tools">
-            <div class="input-search">
-              ⌕
-              <input id="customerSearch" placeholder="Search customers">
-            </div>
-
+            <div class="input-search">⌕ <input id="customerSearch" placeholder="Search customers"></div>
             <select id="languageFilter">
               <option value="">All languages</option>
               <option>Hindi</option>
+              <option>Marathi</option>
               <option>English</option>
               <option>Kannada</option>
-              <option>Tamil</option>
             </select>
-
             <select id="statusFilter">
               <option value="">All statuses</option>
               <option>Pending</option>
@@ -193,22 +138,14 @@
               <option>Overdue</option>
               <option>Paid</option>
             </select>
-
             <button class="secondary" id="amountSort">Sort: Amount ↕</button>
           </div>
-
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Customer</th>
-                  <th>Phone number</th>
-                  <th>Language</th>
-                  <th>Amount due</th>
-                  <th>Due date</th>
-                  <th>Status</th>
-                  <th>Last call</th>
-                  <th></th>
+                  <th>Customer</th><th>Phone number</th><th>Language</th><th>Amount due</th>
+                  <th>Due date</th><th>Status</th><th>Last call</th><th></th>
                 </tr>
               </thead>
               <tbody id="customersTable"></tbody>
@@ -224,10 +161,8 @@
             <h1>Call history</h1>
             <p>Review AI conversations and their recommended next steps.</p>
           </div>
-
           <button class="secondary" id="exportCalls">↓ Export CSV</button>
         </div>
-
         <div class="card">
           <div class="table-tools">
             <select id="callStatusFilter">
@@ -237,30 +172,21 @@
               <option>Callback Requested</option>
               <option>Payment Link Requested</option>
             </select>
-
             <select id="callLanguageFilter">
               <option value="">All languages</option>
               <option>Hindi</option>
+              <option>Marathi</option>
               <option>English</option>
               <option>Kannada</option>
             </select>
-
             <input type="date" id="callDateFilter">
           </div>
-
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Call ID</th>
-                  <th>Customer</th>
-                  <th>Phone</th>
-                  <th>Call date</th>
-                  <th>Duration</th>
-                  <th>Language</th>
-                  <th>Outcome</th>
-                  <th>Cost</th>
-                  <th>Status</th>
+                  <th>Call ID</th><th>Customer</th><th>Phone</th><th>Call date</th>
+                  <th>Duration</th><th>Language</th><th>Outcome</th><th>Cost</th><th>Status</th>
                 </tr>
               </thead>
               <tbody id="callsTable"></tbody>
@@ -277,25 +203,13 @@
             <p>Only verified payment records are marked as successful.</p>
           </div>
         </div>
-
         <div class="metrics small" id="paymentMetrics"></div>
-
-        <div class="notice">
-          ⓘ Customer statements are not treated as confirmation. “Verified” is reserved for reconciled payment records or trusted webhooks.
-        </div>
-
+        <div class="notice">ⓘ Customer statements are not treated as confirmation. “Verified” is reserved for reconciled payment records or trusted webhooks.</div>
         <div class="card">
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Transaction ID</th>
-                  <th>Customer</th>
-                  <th>Amount</th>
-                  <th>Payment date</th>
-                  <th>Method</th>
-                  <th>Transaction status</th>
-                </tr>
+                <tr><th>Transaction ID</th><th>Customer</th><th>Amount</th><th>Payment date</th><th>Method</th><th>Transaction status</th></tr>
               </thead>
               <tbody id="paymentsTable"></tbody>
             </table>
@@ -311,9 +225,7 @@
             <p>Keep every payment commitment moving forward.</p>
           </div>
         </div>
-
         <div class="metrics small" id="followupMetrics"></div>
-
         <div class="card">
           <div class="table-tools">
             <select id="followupFilter">
@@ -323,19 +235,10 @@
               <option>Completed</option>
             </select>
           </div>
-
           <div class="table-wrap">
             <table>
               <thead>
-                <tr>
-                  <th>Customer</th>
-                  <th>Phone number</th>
-                  <th>Follow-up date</th>
-                  <th>Reason</th>
-                  <th>Previous outcome</th>
-                  <th>Status</th>
-                  <th></th>
-                </tr>
+                <tr><th>Customer</th><th>Phone number</th><th>Follow-up date</th><th>Reason</th><th>Previous outcome</th><th>Status</th><th></th></tr>
               </thead>
               <tbody id="followupsTable"></tbody>
             </table>
@@ -350,35 +253,17 @@
             <h1>Cost analytics</h1>
             <p>Unit economics for every conversation.</p>
           </div>
-
           <span class="estimate">✦ TARGET ESTIMATES</span>
         </div>
-
-        <div class="notice">
-          ⓘ All costs below are target estimates until actual vendor usage data is integrated.
-        </div>
-
+        <div class="notice">ⓘ All costs below are target estimates until actual vendor usage data is integrated.</div>
         <div class="metrics small" id="costMetrics"></div>
-
         <div class="grid-2">
           <article class="card chart-card">
-            <div class="card-head">
-              <div>
-                <h3>Cost per connected minute</h3>
-                <p>Target total: ₹1.69/min</p>
-              </div>
-            </div>
+            <div class="card-head"><div><h3>Cost per connected minute</h3><p>Target total: ₹1.69/min</p></div></div>
             <canvas id="costChart"></canvas>
           </article>
-
           <article class="card">
-            <div class="card-head">
-              <div>
-                <h3>Cost breakdown</h3>
-                <p>Per connected minute</p>
-              </div>
-            </div>
-
+            <div class="card-head"><div><h3>Cost breakdown</h3><p>Per connected minute</p></div></div>
             <div class="breakdown" id="costBreakdown"></div>
           </article>
         </div>
@@ -392,63 +277,29 @@
             <p>Configure how VAKYA AI represents your business.</p>
           </div>
         </div>
-
         <form class="settings card" id="settingsForm">
           <div class="form-grid">
-            <label>
-              Business name
-              <input value="Acme Finance Pvt Ltd" required>
-            </label>
-
-            <label>
-              Business email
-              <input type="email" value="collections@acmefinance.in" required>
-            </label>
-
-            <label>
-              Supported languages
+            <label>Business name <input value="Acme Finance Pvt Ltd" required></label>
+            <label>Business email <input type="email" value="collections@acmefinance.in" required></label>
+            <label>Supported languages
               <select multiple>
                 <option selected>Hindi</option>
+                <option selected>Marathi</option>
                 <option selected>English</option>
-                <option selected>Kannada</option>
-                <option>Tamil</option>
+                <option>Kannada</option>
               </select>
             </label>
-
-            <label>
-              Calling hours
-              <select>
-                <option>09:00 AM – 07:00 PM IST</option>
-                <option>10:00 AM – 06:00 PM IST</option>
-              </select>
+            <label>Calling hours
+              <select><option>09:00 AM – 07:00 PM IST</option><option>10:00 AM – 06:00 PM IST</option></select>
             </label>
-
-            <label>
-              Calling preferences
-              <select>
-                <option>Professional & empathetic</option>
-                <option>Direct & concise</option>
-              </select>
+            <label>Calling preferences
+              <select><option>Professional & empathetic</option><option>Direct & concise</option></select>
             </label>
-
-            <label>
-              Maximum retry attempts
-              <input type="number" value="3" min="1" max="10">
-            </label>
+            <label>Maximum retry attempts <input type="number" value="3" min="1" max="10"></label>
           </div>
-
           <hr>
-
-          <label class="toggle-line">
-            <input type="checkbox" checked>
-            Send daily collection summary emails
-          </label>
-
-          <label class="toggle-line">
-            <input type="checkbox" checked>
-            Alert me to payment disputes
-          </label>
-
+          <label class="toggle-line"><input type="checkbox" checked> Send daily collection summary emails</label>
+          <label class="toggle-line"><input type="checkbox" checked> Alert me to payment disputes</label>
           <button class="primary" type="submit">Save changes</button>
         </form>
       </section>
@@ -464,13 +315,12 @@
 
   <div id="toast"></div>
 
-  <!-- JavaScript: add only once -->
- <script src="api.js"></script>
-<script src="customer.js"></script>
-<script src="calls.js"></script>
-<script src="payment.js"></script>
-<script src="followup.js"></script>
-<script src="analytics.js"></script>
-<script src="app.js"></script>
+  <script src="api.js"></script>
+  <script src="customer.js"></script>
+  <script src="calls.js"></script>
+  <script src="payment.js"></script>
+  <script src="followup.js"></script>
+  <script src="analytics.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

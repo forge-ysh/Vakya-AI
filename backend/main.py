@@ -19,6 +19,14 @@ TELEPHONY_API_KEY = os.getenv("TELEPHONY_API_KEY", "")
 WEBHOOK_SECRET = os.getenv("TELEPHONY_WEBHOOK_SECRET", "")
 
 app = FastAPI(title="Vakya-AI Telephony Service", version="0.2.0")
+from fastapi.middleware.cors import CORSMiddleware
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # In-memory stores for local dev (replace with DB/Redis in production)
 ACTIVE_CALLS: dict[str, dict] = {}
