@@ -14,7 +14,26 @@ function badge(value){ return `<span class="badge ${value.toLowerCase().replaceA
 function mapLangCode(lang) {
   if (lang === 'Marathi') return 'mr';
   if (lang === 'English') return 'en';
+  if (lang === 'Hindi') return 'hi';
+  if (lang === 'Kannada') return 'hi';
+  if (lang === 'Tamil') return 'hi';
   return 'hi';
+}
+
+function renderCallModal(callId, turn, upiText = 'Not generated yet') {
+  const canSendUpi = upiText === 'Not generated yet';
+  openModal(`
+    <h2>AI Call Simulated (Dry Run)</h2>
+    <p class="modal-sub">${callId} · State: ${turn?.state || 'unknown'}</p>
+    <p><b>Note:</b> No real phone call was placed because <code>DRY_RUN=true</code>.</p>
+    <p><b>Bot reply:</b> ${turn?.reply_text || ''}</p>
+    <p><b>UPI link:</b> <span id="upiLinkText" style="word-break:break-all">${upiText}</span></p>
+    <div class="modal-actions">
+      ${canSendUpi ? '<button class="primary" id="sendUpiBtn">Send UPI Link</button>' : ''}
+      <button class="secondary" onclick="closeModal()">Close</button>
+    </div>
+  `);
+  return document.getElementById('sendUpiBtn');
 }
 
 async function startAICall(customer) {
@@ -29,7 +48,6 @@ async function startAICall(customer) {
     });
     const callId = initRes.call.call_id;
 
-    // Step A: verify identity (DOB)
     await Api.sendWebhookEvent({
       event_id: `evt_verify_${Date.now()}`,
       call_id: callId,
@@ -38,24 +56,30 @@ async function startAICall(customer) {
       duration_sec: 15,
     });
 
-    // Step B: ask for payment link
     const turnRes = await Api.sendWebhookEvent({
-      event_id: `evt_upi_${Date.now()}`,
+      event_id: `evt_due_${Date.now()}`,
       call_id: callId,
       event: 'turn_transcript',
       transcript: 'हाँ लिंक भेज दो',
-      duration_sec: 45,
+      duration_sec: 30,
     });
 
-    const reminder = turnRes.turn?.payment_reminder;
-    const upi = reminder?.upi_uri || turnRes.turn?.upi_uri || 'Not generated yet';
-    openModal(`
-      <h2>AI Call Simulated (Dry Run)</h2>
-      <p class="modal-sub">${callId} · State: ${turnRes.turn?.state || 'unknown'}</p>
-      <p><b>Note:</b> No real phone call was placed because <code>DRY_RUN=true</code>.</p>
-      <p><b>Bot reply:</b> ${turnRes.turn?.reply_text || ''}</p>
-      <p><b>UPI link:</b> <span style="word-break:break-all">${upi}</span></p>
-    `);
+    const sendUpiBtn = renderCallModal(callId, turnRes.turn);
+    if (sendUpiBtn) {
+      sendUpiBtn.onclick = async () => {
+        sendUpiBtn.disabled = true;
+        const finalRes = await Api.sendWebhookEvent({
+          event_id: `evt_upi_${Date.now()}`,
+          call_id: callId,
+          event: 'turn_transcript',
+          transcript: 'हाँ बिल्कुल, अभी भेज दीजिए',
+          duration_sec: 45,
+        });
+        const reminder = finalRes.turn?.payment_reminder;
+        const upi = reminder?.upi_uri || finalRes.turn?.upi_uri || 'Generated (check backend log)';
+        renderCallModal(callId, finalRes.turn, upi);
+      };
+    }
   } catch (err) {
     toast(`Backend offline: ${err.message}`);
   }

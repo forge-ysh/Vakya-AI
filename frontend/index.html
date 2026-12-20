@@ -24,6 +24,7 @@
       <button class="nav-link active" data-page="overview">⌘ <span>Overview</span></button>
       <button class="nav-link" data-page="customers">♙ <span>Customers</span></button>
       <button class="nav-link" data-page="calls">☎ <span>Call History</span></button>
+      <button class="nav-link" data-page="call-agent">✦ <span>Call Agent</span></button>
       <button class="nav-link" data-page="payments">₹ <span>Payments</span></button>
       <button class="nav-link" data-page="followups">↻ <span>Follow-ups</span></button>
       <button class="nav-link" data-page="analytics">◔ <span>Cost Analytics</span></button>
@@ -51,6 +52,9 @@
       </div>
       <div class="topbar-right">
         <span class="today" id="today"></span>
+        <span class="api-status checking" id="apiStatus" title="Checking backend connection">
+          <i></i><span>API checking</span>
+        </span>
         <div class="top-icon-wrap">
           <button class="icon-btn" id="notificationBtn">♧<em></em></button>
           <div class="dropdown notifications" id="notificationDrop">
@@ -192,6 +196,73 @@
               <tbody id="callsTable"></tbody>
             </table>
           </div>
+        </div>
+      </section>
+
+      <section class="page" id="call-agent">
+        <div class="page-heading">
+          <div>
+            <p class="eyebrow">AI TELEPHONY</p>
+            <h1>Call Agent</h1>
+            <p>Start and simulate a payment reminder conversation in dry-run mode.</p>
+          </div>
+          <span class="estimate">✦ DRY-RUN DEMO</span>
+        </div>
+        <div class="grid-2 call-agent-layout">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>New AI call</h3>
+                <p>Configure the customer and outstanding amount</p>
+              </div>
+            </div>
+            <form id="callAgentForm" class="form-grid call-agent-form">
+              <label>Customer name
+                <input id="agentCustomerName" name="customer_name" required placeholder="Rohan Sharma">
+              </label>
+              <label>Customer ID
+                <input id="agentCustomerId" name="customer_id" required placeholder="VAK-1031">
+              </label>
+              <label>Phone number
+                <input id="agentPhone" name="phone_e164" required pattern=".{10,}" placeholder="+91 98765 43210">
+              </label>
+              <label>Preferred language
+                <select id="agentLanguage" name="language">
+                  <option value="hi">Hindi</option>
+                  <option value="mr">Marathi</option>
+                  <option value="en">English</option>
+                </select>
+              </label>
+              <label>Amount due (₹)
+                <input id="agentAmount" name="due_amount_inr" type="number" min="1" required placeholder="1450">
+              </label>
+              <div class="call-agent-actions full">
+                <button class="primary" type="submit" id="startCallAgent">Start AI call</button>
+                <button class="secondary" type="button" id="resetCallAgent">Reset</button>
+              </div>
+            </form>
+          </article>
+          <article class="card call-agent-console">
+            <div class="card-head">
+              <div>
+                <h3>Conversation console</h3>
+                <p id="agentCallStatus">Waiting to start a call</p>
+              </div>
+              <span class="api-status checking" id="agentApiStatus"><i></i><span>Checking API</span></span>
+            </div>
+            <div id="agentConversation" class="agent-conversation">
+              <div class="agent-empty">
+                <b>✦</b>
+                <p>Enter customer details and start a dry-run call.</p>
+              </div>
+            </div>
+            <div class="agent-controls" id="agentControls" hidden>
+              <button class="secondary" type="button" data-agent-turn="हाँ बोलिए">Customer: Hello</button>
+              <button class="secondary" type="button" data-agent-turn="1998">Verify amount</button>
+              <button class="secondary" type="button" data-agent-turn="I already paid and I have a concern">Raise payment concern</button>
+              <button class="primary" type="button" data-agent-turn="हाँ लिंक भेज दो">Request UPI link</button>
+            </div>
+          </article>
         </div>
       </section>
 
